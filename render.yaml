@@ -1,0 +1,41 @@
+databases:
+  - name: almuerzodb
+    plan: free
+    databaseName: almuerzodb
+    user: almuerzouser
+
+services:
+  - type: web
+    name: almuerzoservice
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: PORT
+        value: "8080"
+      - key: DB_HOST
+        fromDatabase:
+          name: almuerzodb
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: almuerzodb
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: almuerzodb
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: almuerzodb
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: almuerzodb
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: "86400000"
